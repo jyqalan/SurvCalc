@@ -1,15 +1,13 @@
+﻿
+C:\Users\jyqal\OneDrive - Food and Agriculture Organization\workspace\SurvCalc\R-libraries>R --vanilla  0<make_version.R 
 
-C:\workspace\SurvCalc\R-libraries>R --vanilla  0<make_version.R 
-
-R version 3.2.3 (2015-12-10) -- "Wooden Christmas-Tree"
-Copyright (C) 2015 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64 (64-bit)
+R version 4.6.1 (2026-06-24 ucrt) -- "Happy Hop"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
 Type 'license()' or 'licence()' for distribution details.
-
-  Natural language support but running in an English locale
 
 R is a collaborative project with many contributors.
 Type 'contributors()' for more information and
@@ -20,15 +18,91 @@ Type 'demo()' for some demos, 'help()' for on-line help, or
 Type 'q()' to quit R.
 
 > # Get SPM Version
-> VERSION<-system("..//SurvCalc -h",intern=TRUE)[4]
+> VERSION<-system(paste(shQuote(normalizePath("../build/SurvCalc.exe")),"-h"),intern=TRUE)[4]
+Build.bat : Usage: SurvCalc [-L] [-h] [-b] [-l] [-B] [-o] [-p] [-c] [-2] [-f filename] [-s outfile] [-t outfile] [-u 
+outfile] [-v outfile] [-w outfile] [-x outfile] [-y outfile] [-S infile] [-T infile] [-U infile] [-V infile] [-W 
+infile] [-X infile] 
+At line:1 char:422
++ ... n\workspace\SurvCalc\R-libraries"; & .\Build.bat *> build.log; "exit: ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Usage: SurvCalc...e] [-X infile] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
 
-C:\workspace\SurvCalc\R-libraries>R CMD INSTALL SurvCalc --build 
+One task from:
+  -b  calculate biomass
+  -l  calculate LFs
+  -B  calculate biomass and LFs
+  -2  do calculations for allocating phase-2 stations in a 2-phase survey
+  -o  output only files of stratum,station,catch,length, and/or subcatch data 
+  -p  output only  a table of length-weight coefficients
+  -c  output a file for input to catch-at-age
+  -h  display help
+  -L  display the SurvCalc end user licence
 
-C:\workspace\SurvCalc\R-libraries>copy SurvCalc_* \\niwa.local\groups\Wellington\NIWAFisheries\R\ /Y 
-SurvCalc_* 
-        0 file(s) copied.
+And optionally:
+  -f  the name of the main input file (the default is input.slc)
+  -S  read in a stratum flat file
+  -T  read in a station flat file
+  -U  read in a catch flat file
+  -V  read in a length flat file
+  -W  read in a subcatch flat file
+  -X  read in a station_catch flat file
+  -s  output a stratum flat file
+  -t  output a station flat file
+  -u  output a catch flat file
+  -v  output a length flat file
+  -w  output a subcatch flat file
+  -x  output a station_catch flat file
+  -y  output a stratum_catch flat file
+> VERSION<-substring(VERSION,1,regexpr(" ",VERSION)-1)
+> version.number<-substring(VERSION,2,regexpr("-",VERSION)-1)
+> version.date<-substring(VERSION,regexpr("-",VERSION)+1)
+> 
+> # Build DESCRIPTION file
+> filename<-"SurvCalc/DESCRIPTION"
+> cat("Package: SurvCalc\nTitle: Read SurvCalc output file into R\nVersion: ",file=filename)
+> cat(version.number,file=filename,append=TRUE)
+> cat("\nDate: ",file=filename,append=TRUE)
+> cat(version.date,file=filename,append=TRUE)
+> cat("\n",file=filename,append=TRUE)
+> cat("Author: Dan Fu\n",file=filename,append=TRUE)
+> cat("Description: A set of R functions for extracting an SurvCalc output file into R.\n",file=filename,append=TRUE)
+> cat("Maintainer: Dan Fu <d.fu@niwa.co.nz>\n",file=filename,append=TRUE)
+> cat("License: NIWA. See the SurvCalc User Manual for license details.\n",file=filename,append=TRUE)
+> cat("URL: http://www.niwa.co.nz\n",file=filename,append=TRUE)
+> cat("Copyright: National Institute of Water & Atmospheric Research (NIWA).\n",file=filename,append=TRUE)
+> cat("LazyLoad: yes\n",file=filename,append=TRUE)
+> 
+> # Create R function to return version number
+> filename<-"SurvCalc/R/SurvCalc.binary.version.R"
+> cat("\"SurvCalc.binary.version\"<-\n",file=filename)
+> cat("function() {\n",file=filename,append=T)
+> cat(paste("return(\"",VERSION,"\")\n",sep=""),file=filename,append=T)
+> cat("}\n",file=filename,append=T)
+> 
+> # Write a polar.html file to report version number for the Wiki
+> cat(paste("Version",VERSION),file="SurvCalc.html")
+> 
+> # Exit
+> q()
 
-C:\workspace\SurvCalc\R-libraries>copy SurvCalc.html \\niwa.local\groups\Wellington\NIWAFisheries\R\ /Y 
-The system cannot find the file specified.
+C:\Users\jyqal\OneDrive - Food and Agriculture Organization\workspace\SurvCalc\R-libraries>R CMD INSTALL SurvCalc --build 
+* installing to library 'C:/Users/jyqal/AppData/Local/R/win-library/4.6'
+* installing *source* package 'SurvCalc' ...
+** this is package 'SurvCalc' version '1.2'
+** using staged installation
+** R
+** byte-compile and prepare package for lazy loading
+** help
+No man pages found in package  'SurvCalc' 
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* MD5 sums
+packaged installation of 'SurvCalc' as SurvCalc_1.2.zip
+* DONE (SurvCalc)
 
-C:\workspace\SurvCalc\R-libraries>del SurvCalc.html 
+C:\Users\jyqal\OneDrive - Food and Agriculture Organization\workspace\SurvCalc\R-libraries>del SurvCalc.html 

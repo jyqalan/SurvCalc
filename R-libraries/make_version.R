@@ -1,5 +1,5 @@
 # Get SPM Version
-VERSION<-system("..//SurvCalc -h",intern=TRUE)[4]
+VERSION<-system(paste(shQuote(normalizePath("../build/SurvCalc.exe")),"-h"),intern=TRUE)[4]
 VERSION<-substring(VERSION,1,regexpr(" ",VERSION)-1)
 version.number<-substring(VERSION,2,regexpr("-",VERSION)-1)
 version.date<-substring(VERSION,regexpr("-",VERSION)+1)
